@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aether Weather</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family: 'Inter', sans-serif;
+      background:
+      radial-gradient(circle at top left,#10214d 0%,transparent 30%),
+      radial-gradient(circle at bottom right,#08122f 0%,transparent 35%),
+      #020617;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    h1,h2,h3,h4{
+      font-family:'Space Grotesk', sans-serif;
+    }
+
+    ::-webkit-scrollbar{
+      width:8px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:#2563eb;
+      border-radius:20px;
+    }
+
+    .glass{
+      background: rgba(12,20,40,0.55);
+      backdrop-filter: blur(18px);
+      border:1px solid rgba(59,130,246,0.25);
+      box-shadow:
+      0 0 40px rgba(37,99,235,0.15),
+      inset 0 0 30px rgba(255,255,255,0.02);
+    }
+
+    .glow{
+      box-shadow:
+      0 0 20px rgba(59,130,246,0.5),
+      0 0 40px rgba(59,130,246,0.2);
+    }
+
+    .hover-card{
+      transition:0.35s ease;
+    }
+
+    .hover-card:hover{
+      transform:translateY(-8px) scale(1.02);
+      box-shadow:
+      0 0 30px rgba(59,130,246,0.35);
+    }
+
+    .weather-bg{
+      background:
+      linear-gradient(to bottom right, rgba(9,18,40,0.7), rgba(6,10,25,0.9)),
+      url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=80&w=2070&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+    }
+
+    .neon-border{
+      position:relative;
+      overflow:hidden;
+    }
+
+    .neon-border::before{
+      content:'';
+      position:absolute;
+      inset:-2px;
+      background:linear-gradient(90deg,#3b82f6,transparent,#3b82f6);
+      z-index:-1;
+      filter:blur(20px);
+      opacity:0;
+      transition:0.4s;
+    }
+
+    .neon-border:hover::before{
+      opacity:1;
+    }
+
+    .search-bar{
+      transition:0.3s;
+    }
+
+    .search-bar:focus{
+      transform:scale(1.02);
+      box-shadow:0 0 25px rgba(59,130,246,0.45);
+    }
+
+    .pulse{
+      animation:pulse 3s infinite;
+    }
+
+    @keyframes pulse{
+      0%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.03);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    .floating{
+      animation:float 5s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-10px);
+      }
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    .radar{
+      background:
+      linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.8)),
+      url('https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=1974&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+    }
+     @keyframes uvPulse{
+
+  0%{
+    box-shadow: 0 0 15px rgba(249,115,22,0.25);
+  }
+
+  50%{
+    box-shadow: 0 0 35px rgba(249,115,22,0.55);
+  }
+
+  100%{
+    box-shadow: 0 0 15px rgba(249,115,22,0.25);
+  }
+
+}
+.wave-animation{
+  animation: waveMove 6s linear infinite;
+}
+
+@keyframes waveMove{
+
+  0%{
+    transform: translateX(0);
+  }
+
+  100%{
+    transform: translateX(-50px);
+  }
+
+}
+/* HUMIDITY */
+
+.humidity-wave{
+
+  position:absolute;
+
+  width:200%;
+  height:200px;
+
+  left:-50%;
+  bottom:-120px;
+
+  background:
+  radial-gradient(circle at 50% 0%,
+  rgba(34,211,238,0.8),
+  rgba(59,130,246,0.45),
+  transparent 70%);
+
+  border-radius:40%;
+
+  filter:blur(18px);
+
+  animation:waterFlow 8s ease-in-out infinite alternate;
+
+}
+
+@keyframes waterFlow{
+
+  0%{
+    transform:
+    translateX(0)
+    translateY(0)
+    rotate(0deg);
+  }
+
+  50%{
+    transform:
+    translateX(-2%)
+    translateY(-10px)
+    rotate(1deg);
+  }
+
+  100%{
+    transform:
+    translateX(2%)
+    translateY(10px)
+    rotate(-1deg);
+  }
+
+}
+/* PRESSURE */
+
+.pressure-card{
+
+  background:
+  linear-gradient(
+  135deg,
+  rgba(8,15,35,0.95),
+  rgba(4,10,25,0.88));
+
+  border:1px solid rgba(34,211,238,0.18);
+
+  box-shadow:
+  0 0 35px rgba(34,211,238,0.08);
+
+}
+
+.pressure-grid{
+
+  background-image:
+  linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+
+  background-size:22px 22px;
+
+}
+
+.pressure-shine{
+
+  position:absolute;
+
+  inset:-40%;
+
+  background:
+  linear-gradient(
+  120deg,
+  transparent,
+  rgba(34,211,238,0.08),
+  transparent);
+
+  transform:rotate(25deg);
+
+  animation:shineMove 6s linear infinite;
+
+}
+
+@keyframes shineMove{
+
+  0%{
+    transform:
+    translateX(-100%)
+    rotate(25deg);
+  }
+
+  100%{
+    transform:
+    translateX(100%)
+    rotate(25deg);
+  }
+
+}
+  </style>
+</head>
+
+<body>
+
+  <div class="min-h-screen p-6 lg:p-10">
+
+    <!-- NAVBAR -->
+
+    <nav class="glass rounded-3xl px-8 py-5 flex items-center justify-between mb-8 sticky top-4 z-50">
+
+      <div class="flex items-center gap-3">
+        <div class="text-4xl">⚡</div>
+        <h1 class="text-2xl font-bold tracking-wide">
+          AETHER <span class="text-blue-400">WEATHER</span>
+        </h1>
+      </div>
+
+      <div class="hidden md:flex items-center gap-4 w-[40%]">
+
+        <input
+        type="text"
+        placeholder="Search for a city..."
+        class="search-bar w-full px-5 py-3 rounded-2xl bg-[#081122] border border-blue-500/30 outline-none focus:border-blue-400"
+        />
+
+      </div>
+
+      <div class="flex items-center gap-4">
+
+        <button class="glass px-4 py-2 rounded-xl hover:bg-blue-500/10 transition">
+          °C / °F
+        </button>
+
+        <button class="glass w-12 h-12 rounded-full text-xl">
+          ☾
+        </button>
+
+        <button class="glass w-12 h-12 rounded-full text-xl">
+          👤
+        </button>
+
+      </div>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="grid lg:grid-cols-[1.5fr_1fr] gap-6 mb-8">
+
+      <!-- LEFT -->
+
+      <div class="weather-bg glass rounded-[35px] p-8 relative overflow-hidden pulse">
+
+        <div class="absolute inset-0 bg-gradient-to-r from-[#020617] via-transparent to-transparent"></div>
+
+        <div class="relative z-10">
+
+          <div class="flex items-center gap-3 mb-5">
+            <span class="text-blue-400 text-xl">📍</span>
+            <h2 class="text-3xl font-bold">Lucknow, India</h2>
+          </div>
+
+         <p id="liveDateTime" class="text-blue-200 mb-8 text-lg tracking-wide">
+  Loading time...
+</p>
+
+          <div class="flex items-end gap-4 mb-5">
+
+            <h1 class="text-[120px] leading-none font-bold">
+              24°
+            </h1>
+
+            <span class="text-3xl text-blue-300 mb-6">
+              Cloudy
+            </span>
+
+          </div>
+
+          <div class="flex gap-8 text-gray-300 mb-10">
+
+            <div>
+              Feels Like <span class="text-white">23°C</span>
+            </div>
+
+            <div>
+              Humidity <span class="text-white">78%</span>
+            </div>
+
+            <div>
+              Wind <span class="text-white">14 km/h</span>
+            </div>
+
+          </div>
+
+          <div class="flex gap-4">
+
+            <button class="bg-blue-600 hover:bg-blue-500 transition px-6 py-3 rounded-2xl font-medium glow">
+              Detailed Forecast
+            </button>
+
+            <button class="glass px-6 py-3 rounded-2xl hover:bg-white/5 transition">
+              Share
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT -->
+
+<div class="grid grid-cols-2 gap-5">
+
+  <!-- PRECIPITATION -->
+
+  <div class="relative overflow-hidden rounded-3xl hover-card group">
+
+    <img
+    src="https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?q=80&w=1200&auto=format&fit=crop"
+    class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700"
+    >
+
+    <div class="absolute inset-0 bg-gradient-to-t from-[#020617]/90 via-[#020617]/30 to-transparent"></div>
+
+    <div class="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-transparent"></div>
+
+   <div class="relative z-10 p-6 h-full">
+
+      <div class="text-4xl mb-4">🌧️</div>
+
+      <p class="text-blue-200 mb-2">
+        Precipitation
+      </p>
+
+      <h2 class="text-5xl font-bold text-white">
+        45%
+      </h2>
+
+    </div>
+
+  </div>
+
+  <!-- CHANCE OF RAIN -->
+
+  <div class="relative overflow-hidden rounded-3xl hover-card group">
+
+    <img
+    src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop"
+    class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700"
+    >
+
+    <div class="absolute inset-0 bg-gradient-to-t from-[#020617]/90 via-[#020617]/30 to-transparent"></div>
+
+    <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-transparent"></div>
+<div class="relative z-10 p-6 h-full">
+      <div class="text-4xl mb-4">☔</div>
+
+      <p class="text-cyan-200 mb-2">
+        Chance of Rain
+      </p>
+
+      <h2 class="text-5xl font-bold text-white">
+        60%
+      </h2>
+
+    </div>
+
+  </div>
+
+  <!-- SUNRISE -->
+
+  <div class="relative overflow-hidden rounded-3xl hover-card group">
+
+    <img
+    src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop"
+    class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700"
+    >
+
+   <div class="absolute inset-0 bg-gradient-to-t from-[#020617]/90 via-[#020617]/30 to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-br from-orange-500/20 to-transparent"></div>
+
+    <div class="relative z-10 p-6 h-full">
+
+      <div class="text-4xl mb-4">🌅</div>
+
+      <p class="text-orange-200 mb-2">
+        Sunrise
+      </p>
+
+      <h2 class="text-4xl font-bold text-white">
+        05:24
+      </h2>
+
+    </div>
+
+  </div>
+
+  <!-- SUNSET -->
+
+  <div class="relative overflow-hidden rounded-3xl hover-card group">
+
+    <img
+    src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=1200&auto=format&fit=crop"
+    class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700"
+    >
+
+    <div class="absolute inset-0 bg-gradient-to-t from-[#020617]/90 via-[#020617]/30 to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-br from-pink-500/20 to-transparent"></div>
+
+  <div class="relative z-10 p-6 h-full">
+      <div class="text-4xl mb-4">🌇</div>
+
+      <p class="text-pink-200 mb-2">
+        Sunset
+      </p>
+
+      <h2 class="text-4xl font-bold text-white">
+        07:12
+      </h2>
+
+    </div>
+
+  </div>
+
+</div>
+    </section>
+
+    <!-- HOURLY FORECAST -->
+
+    <section class="glass rounded-[35px] p-6 mb-8">
+
+      <div class="flex justify-between items-center mb-6">
+
+        <h2 class="text-2xl font-bold">
+          Hourly Forecast
+        </h2>
+
+        <button class="text-blue-400 hover:text-blue-300">
+          View Full Forecast →
+        </button>
+
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-5 lg:grid-cols-10 gap-4">
+
+        <div class="glass hover-card rounded-3xl p-4 text-center">
+          <p class="mb-3 text-gray-300">Now</p>
+          <div class="text-4xl mb-3 floating">☁️</div>
+          <h3 class="text-2xl font-bold">24°</h3>
+        </div>
+
+        <div class="glass hover-card rounded-3xl p-4 text-center">
+          <p class="mb-3 text-gray-300">12 PM</p>
+          <div class="text-4xl mb-3 floating">🌧️</div>
+          <h3 class="text-2xl font-bold">25°</h3>
+        </div>
+
+        <div class="glass hover-card rounded-3xl p-4 text-center">
+          <p class="mb-3 text-gray-300">1 PM</p>
+          <div class="text-4xl mb-3 floating">⛈️</div>
+          <h3 class="text-2xl font-bold">26°</h3>
+        </div>
+
+        <div class="glass hover-card rounded-3xl p-4 text-center">
+          <p class="mb-3 text-gray-300">2 PM</p>
+          <div class="text-4xl mb-3 floating">☁️</div>
+          <h3 class="text-2xl font-bold">26°</h3>
+        </div>
+
+        <div class="glass hover-card rounded-3xl p-4 text-center">
+          <p class="mb-3 text-gray-300">3 PM</p>
+          <div class="text-4xl mb-3 floating">🌦️</div>
+          <h3 class="text-2xl font-bold">25°</h3>
+        </div>
+
+        <div class="glass hover-card rounded-3xl p-4 text-center">
+          <p class="mb-3 text-gray-300">4 PM</p>
+          <div class="text-4xl mb-3 floating">🌤️</div>
+          <h3 class="text-2xl font-bold">24°</h3>
+        </div>
+
+        <div class="glass hover-card rounded-3xl p-4 text-center">
+          <p class="mb-3 text-gray-300">5 PM</p>
+          <div class="text-4xl mb-3 floating">☁️</div>
+          <h3 class="text-2xl font-bold">23°</h3>
+        </div>
+
+        <div class="glass hover-card rounded-3xl p-4 text-center">
+          <p class="mb-3 text-gray-300">6 PM</p>
+          <div class="text-4xl mb-3 floating">🌧️</div>
+          <h3 class="text-2xl font-bold">22°</h3>
+        </div>
+
+        <div class="glass hover-card rounded-3xl p-4 text-center">
+          <p class="mb-3 text-gray-300">7 PM</p>
+          <div class="text-4xl mb-3 floating">🌩️</div>
+          <h3 class="text-2xl font-bold">22°</h3>
+        </div>
+
+        <div class="glass hover-card rounded-3xl p-4 text-center">
+          <p class="mb-3 text-gray-300">8 PM</p>
+          <div class="text-4xl mb-3 floating">☁️</div>
+          <h3 class="text-2xl font-bold">21°</h3>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- BOTTOM GRID -->
+
+    <section class="grid lg:grid-cols-[1.2fr_0.8fr] gap-8">
+
+      <!-- LEFT -->
+
+      <div class="space-y-8">
+
+        <!-- WEEK FORECAST -->
+
+        <div class="glass rounded-[35px] p-6">
+
+          <div class="flex justify-between mb-6">
+            <h2 class="text-2xl font-bold">7-Day Forecast</h2>
+          <button
+  id="toggleForecast"
+  class="text-blue-400 hover:text-cyan-300 transition duration-300"
+>
+  View All →
+</button>
+          </div>
+
+          <div class="space-y-4">
+
+            <div class="glass rounded-2xl p-4 flex justify-between items-center hover-card">
+              <div class="flex items-center gap-4">
+                <span class="text-3xl">🌧️</span>
+                <div>
+                  <h3 class="font-semibold">Saturday</h3>
+                  <p class="text-gray-400 text-sm">Heavy Rain</p>
+                </div>
+              </div>
+
+              <div class="text-right">
+                <h3 class="font-bold text-xl">28°</h3>
+                <p class="text-gray-400">22°</p>
+              </div>
+            </div>
+
+            <div class="glass rounded-2xl p-4 flex justify-between items-center hover-card">
+              <div class="flex items-center gap-4">
+                <span class="text-3xl">☀️</span>
+                <div>
+                  <h3 class="font-semibold">Sunday</h3>
+                  <p class="text-gray-400 text-sm">Sunny</p>
+                </div>
+              </div>
+
+              <div class="text-right">
+                <h3 class="font-bold text-xl">31°</h3>
+                <p class="text-gray-400">23°</p>
+              </div>
+            </div>
+<div id="extraForecasts" class="hidden space-y-4 mt-4">
+
+  <!-- MONDAY -->
+
+  <div class="glass rounded-2xl p-4 flex justify-between items-center hover-card">
+    <div class="flex items-center gap-4">
+      <span class="text-3xl">⛅</span>
+
+      <div>
+        <h3 class="font-semibold">Monday</h3>
+        <p class="text-gray-400 text-sm">Partly Cloudy</p>
+      </div>
+    </div>
+
+    <div class="text-right">
+      <h3 class="font-bold text-xl">30°</h3>
+      <p class="text-gray-400">24°</p>
+    </div>
+  </div>
+
+  <!-- TUESDAY -->
+
+  <div class="glass rounded-2xl p-4 flex justify-between items-center hover-card">
+    <div class="flex items-center gap-4">
+      <span class="text-3xl">🌩️</span>
+
+      <div>
+        <h3 class="font-semibold">Tuesday</h3>
+        <p class="text-gray-400 text-sm">Thunderstorm</p>
+      </div>
+    </div>
+
+    <div class="text-right">
+      <h3 class="font-bold text-xl">27°</h3>
+      <p class="text-gray-400">21°</p>
+    </div>
+  </div>
+
+  <!-- WEDNESDAY -->
+
+  <div class="glass rounded-2xl p-4 flex justify-between items-center hover-card">
+    <div class="flex items-center gap-4">
+      <span class="text-3xl">☀️</span>
+
+      <div>
+        <h3 class="font-semibold">Wednesday</h3>
+        <p class="text-gray-400 text-sm">Sunny</p>
+      </div>
+    </div>
+
+    <div class="text-right">
+      <h3 class="font-bold text-xl">33°</h3>
+      <p class="text-gray-400">25°</p>
+    </div>
+  </div>
+
+  <!-- THURSDAY -->
+
+  <div class="glass rounded-2xl p-4 flex justify-between items-center hover-card">
+    <div class="flex items-center gap-4">
+      <span class="text-3xl">🌧️</span>
+
+      <div>
+        <h3 class="font-semibold">Thursday</h3>
+        <p class="text-gray-400 text-sm">Rain Showers</p>
+      </div>
+    </div>
+
+    <div class="text-right">
+      <h3 class="font-bold text-xl">29°</h3>
+      <p class="text-gray-400">22°</p>
+    </div>
+  </div>
+
+  <!-- FRIDAY -->
+
+  <div class="glass rounded-2xl p-4 flex justify-between items-center hover-card">
+    <div class="flex items-center gap-4">
+      <span class="text-3xl">🌤️</span>
+
+      <div>
+        <h3 class="font-semibold">Friday</h3>
+        <p class="text-gray-400 text-sm">Clear Sky</p>
+      </div>
+    </div>
+
+    <div class="text-right">
+      <h3 class="font-bold text-xl">31°</h3>
+      <p class="text-gray-400">24°</p>
+    </div>
+  </div>
+
+</div>
+          </div>
+
+        </div>
+
+        <!-- MAP -->
+
+        <div class="radar glass rounded-[35px] h-[420px] relative overflow-hidden">
+
+          <div class="absolute inset-0 bg-gradient-to-t from-[#020617] to-transparent"></div>
+
+          <div class="absolute top-6 left-6 z-10">
+            <h2 class="text-2xl font-bold">
+              Live Weather Map
+            </h2>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT -->
+
+<div class="space-y-6">
+
+  <div class="grid grid-cols-2 gap-5">
+
+    <!-- AIR QUALITY -->
+
+    <div class="glass hover-card rounded-3xl p-6 text-center relative overflow-hidden">
+
+      <div class="absolute inset-0 bg-gradient-to-br from-green-500/10 to-transparent"></div>
+
+      <h3 class="text-gray-300 mb-5 relative z-10 tracking-wide">
+        Air Quality
+      </h3>
+
+      <div class="relative w-28 h-28 mx-auto mb-5 z-10">
+
+        <svg class="w-28 h-28 rotate-[-90deg]">
+
+          <circle
+            cx="56"
+            cy="56"
+            r="45"
+            stroke="#1e293b"
+            stroke-width="10"
+            fill="none"
+          />
+
+          <circle
+            cx="56"
+            cy="56"
+            r="45"
+            stroke="#22c55e"
+            stroke-width="10"
+            fill="none"
+            stroke-linecap="round"
+            stroke-dasharray="283"
+            stroke-dashoffset="170"
+            class="drop-shadow-[0_0_12px_rgba(34,197,94,0.9)]"
+          />
+
+        </svg>
+
+        <div class="absolute inset-0 flex items-center justify-center">
+
+          <span class="text-3xl font-bold text-green-400">
+            42
+          </span>
+
+        </div>
+
+      </div>
+
+      <p class="text-green-300 font-medium relative z-10">
+        Good
+      </p>
+
+    </div>
+
+    <!-- UV INDEX -->
+
+    <div
+      class="hover-card rounded-3xl p-6 text-center relative overflow-hidden"
+      style="
+      background:
+      linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.75)),
+      url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop');
+
+      background-size: cover;
+      background-position: center;
+
+      animation: uvPulse 3s infinite;
+      "
+    >
+
+      <div class="absolute inset-0 bg-orange-500/10"></div>
+
+      <div class="relative z-10">
+
+        <div class="text-5xl mb-4">
+          ☀️
+        </div>
+
+        <h3 class="text-orange-200 mb-3 tracking-wide">
+          UV Index
+        </h3>
+
+        <div class="text-6xl font-bold text-orange-300 mb-2 drop-shadow-[0_0_18px_rgba(251,146,60,0.8)]">
+          6
+        </div>
+
+        <p class="text-orange-100 uppercase tracking-[3px] text-sm">
+          HIGH
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- HUMIDITY -->
+
+    <div class="glass hover-card rounded-3xl p-6 text-center relative overflow-hidden">
+
+      <!-- WAVES -->
+
+      <div class="absolute bottom-0 left-0 w-full h-28 overflow-hidden">
+
+        <div class="humidity-wave"></div>
+
+      </div>
+
+      <div class="absolute inset-0 bg-cyan-500/5"></div>
+
+      <div class="relative z-10">
+
+        <div class="text-5xl mb-4">
+          💧
+        </div>
+
+        <h3 class="text-gray-300 mb-3 tracking-wide">
+          Humidity
+        </h3>
+
+        <div class="text-5xl font-bold text-cyan-300 mb-2 drop-shadow-[0_0_18px_rgba(34,211,238,0.9)]">
+          78%
+        </div>
+
+        <p class="text-cyan-100 text-sm uppercase tracking-[3px]">
+          Moisture Level
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- PRESSURE -->
+
+    <div class="pressure-card hover-card rounded-3xl p-6 text-center relative overflow-hidden">
+
+      <div class="absolute inset-0 pressure-grid"></div>
+
+      <div class="pressure-shine"></div>
+
+      <div class="absolute inset-0 bg-cyan-500/5"></div>
+
+      <div class="relative z-10">
+
+        <div class="text-5xl mb-4">
+          🌐
+        </div>
+
+        <h3 class="text-gray-300 mb-3 tracking-wide">
+          Pressure
+        </h3>
+
+        <div class="text-5xl font-bold text-cyan-300 mb-2 drop-shadow-[0_0_18px_rgba(34,211,238,0.9)]">
+          1012
+        </div>
+
+        <p class="text-cyan-100 text-sm uppercase tracking-[3px]">
+          hPa Stable
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- NEWS -->
+
+  <div class="glass rounded-[35px] p-6">
+
+    <div class="flex justify-between mb-6">
+
+      <h2 class="text-2xl font-bold">
+        Weather News
+      </h2>
+
+      <button class="text-blue-400">
+        View All →
+      </button>
+
+    </div>
+
+    <div class="space-y-5">
+
+      <div class="glass rounded-2xl overflow-hidden hover-card">
+
+        <img
+        src="https://images.unsplash.com/photo-1500674425229-f692875b0ab7?q=80&w=1974&auto=format&fit=crop"
+        class="h-44 w-full object-cover"
+        >
+
+        <div class="p-5">
+
+          <h3 class="font-semibold text-lg mb-2">
+            Heavy thunderstorms expected this weekend
+          </h3>
+
+          <p class="text-gray-400 text-sm">
+            Weather Alert · 2h ago
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="glass rounded-2xl overflow-hidden hover-card">
+
+        <img
+        src="https://images.unsplash.com/photo-1499346030926-9a72daac6c63?q=80&w=1974&auto=format&fit=crop"
+        class="h-44 w-full object-cover"
+        >
+
+        <div class="p-5">
+
+          <h3 class="font-semibold text-lg mb-2">
+            Climate temperatures hit new records globally
+          </h3>
+
+          <p class="text-gray-400 text-sm">
+            Climate News · 1d ago
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="glass rounded-[35px] p-8 mt-10">
+
+      <div class="grid md:grid-cols-4 gap-8">
+
+        <div>
+          <h2 class="text-2xl font-bold mb-4">
+            AETHER WEATHER
+          </h2>
+
+          <p class="text-gray-400 leading-relaxed">
+            Advanced real-time weather updates for a futuristic tomorrow.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold mb-4">
+            Explore
+          </h3>
+
+          <ul class="space-y-3 text-gray-400">
+            <li>Dashboard</li>
+            <li>Forecast</li>
+            <li>Maps</li>
+            <li>Alerts</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-semibold mb-4">
+            Resources
+          </h3>
+
+          <ul class="space-y-3 text-gray-400">
+            <li>Weather API</li>
+            <li>Help Center</li>
+            <li>Blog</li>
+            <li>Privacy Policy</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-semibold mb-4">
+            Newsletter
+          </h3>
+
+          <div class="flex gap-3">
+            <input
+            type="email"
+            placeholder="Email"
+            class="w-full px-4 py-3 rounded-xl bg-[#081122] border border-blue-500/30 outline-none"
+            />
+
+            <button class="bg-blue-600 px-5 rounded-xl hover:bg-blue-500 transition">
+              Join
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </footer>
+
+  </div>
+     <script>
+
+function updateDateTime(){
+
+  const now = new Date();
+
+  const options = {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  };
+
+  const date = now.toLocaleDateString('en-US', options);
+
+  const time = now.toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  });
+
+  document.getElementById("liveDateTime").innerHTML =
+    `${date} · ${time}`;
+
+}
+
+updateDateTime();
+
+setInterval(updateDateTime, 1000);
+
+const toggleBtn = document.getElementById("toggleForecast");
+const extraForecasts = document.getElementById("extraForecasts");
+
+toggleBtn.addEventListener("click", () => {
+
+  extraForecasts.classList.toggle("hidden");
+
+  if(extraForecasts.classList.contains("hidden")){
+    toggleBtn.innerHTML = "View All →";
+  } else {
+    toggleBtn.innerHTML = "Show Less ↑";
+  }
+
+});
+
+</script>
+</body>
+</html>
